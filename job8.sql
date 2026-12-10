@@ -27,7 +27,7 @@ ALTER TABLE Departments
 	ADD FOREIGN KEY (department_head) REFERENCES Employees(employee_id);
 
 
--- Pour remplir la table Employees, il faut d'abord que la table Departments puisse fournir un numéro  de départmement. Hors il faut un numéro d'emplyé pour remplir cette table Departments. Je choisi donc de ne remplir que partiellement la table Departments (sans le numéro d'employés) afin de créer les employés.
+-- Pour remplir la table Employees, il faut d'abord que la table Departments puisse fournir un numéro  de départmement. Hors il faut un numéro d'employé pour remplir cette table Departments. Je choisi donc de ne remplir que partiellement la table Departments (sans le numéro d'employés) afin de créer les employés.
 
 -- Remplissage partiel de la table Departments :
 INSERT INTO Departments (department_id, department_name, location)
@@ -58,12 +58,13 @@ UPDATE Departments SET department_head = 2 WHERE department_id = 2;
 UPDATE Departments SET department_head = 6 WHERE department_id = 3;
 
 -- Maintenant que toutes les clé sont créées, nous allons créer la table projet : 
-CREATE TABLE IF NOT EXISTS DProjects(
-    department_id INT,
-    department_name VARCHAR(255),
-    department_head VARCHAR (255),
-    location VARCHAR(255),
-    PRIMARY KEY (department_id)
+CREATE TABLE IF NOT EXISTS Projects(
+    project_id INT,
+    project_name_name VARCHAR(255),
+    start_date DATE,
+    end_date DATE,
+    PRIMARY KEY (project_id)
+    FOREIGN KEY (department_id) REFERENCES Departments(department_id)
 );
 
 -- Pour le cas où des valeurs NON NULL soient exigées dans chaque colonnes, nous contournons le problème des manières suivantes :
@@ -108,7 +109,9 @@ ORDER BY department_name;
 
 
 -- ​Ajoutez un nouveau département à la table Department (Marketing peut-être?), ajoutez ou mettez à jour les employés de ce nouveau département.
-
+INSERT INTO Departments (department_id, department_name, location)
+    VALUES
+    (4, 'IT', 'Marketing');
 
 
 -- ​Créez une nouvelle table Project : project_id (INT, PK), project_name (VARCHAR), start_date (DATE), end_date (DATE), departement_id (INT, FK). Ajoutez des observations à cette nouvelle table, analysez la productivité des départements en IT et du nouveau département créé précédemment :
@@ -131,3 +134,15 @@ INSERT INTO Projects (project_id, project_name, start_date, end_date, department
 SELECT p.project_name,
 COALESCE(DATEDIFF(p.end_date, p.start_date), 'En cours') AS temps_projets
 FROM Projects p;
+
+-- Exemple d'analyse de productivité :
+SELECT 
+	p.project_name, 
+	d.department_name,
+	COUNT(e.employee_id) AS `Nb_required_employee(s)`,
+	COALESCE(DATEDIFF(p.end_date, p.start_date), 'En cours') AS duree_projet
+FROM Projects p
+JOIN Departments d ON (d.department_id=p.department_id)
+-- Le left join sert à ce que les enregistrement de la table de gauche (ici Projects) apparaissent quand même, même si il n'y a aucun employé associé au projet.
+LEFT JOIN Employees e ON (e.department_id = d.department_id)
+GROUP BY p.project_id, p.project_name, d.department_name;

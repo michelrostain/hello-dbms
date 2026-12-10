@@ -19,7 +19,7 @@ On accède au données grâce à un langage de communication, par exemple SQL :
 
 <img src="image/SGBD.png" alt="diagramme_DGBD" width=500>     
 
-Ici l'utilisateur communique en SQL au SGBD, qui lui même interagit avec la base de donnée, pour afficher dans un app les données de manière hiérarchisée, en fonction de ce que le SGBD lui a transmis.     
+Ici l'utilisateur communique en SQL au SGBD, qui lui même interagit avec la base de donnée, pour afficher dans une app les données de manière hiérarchisée, en fonction de ce que le SGBD lui a transmis.     
 
 E) <u>Base de donnée relationnelle et non relationnelle</u>     
 <i>Base de donnée relationnelle :</i> c'est une base de données dans laquelle l'information est organisée en tableaux à deux dimensions qui sont appelés "tables" et qui utilise des clés primaires non redondantes et non nulles.   
@@ -29,7 +29,7 @@ Les liens existants entre les informations (enregistrements) sont stockés sous 
 Les bases de données non relationnelles permettent de regrouper facilement des informations de structures variées dans un même document, sans schéma fixe. En contrepartie, une information recopiée dans plusieurs documents doit être mise à jour partout, et la base ne garantit pas que ce soit fait.     
 
 F) <u>Clé primaire et clé étrangère</u>     
-Clé primaire : dans une base de donnée  relationnelle, c'est la donnée qui permet d'identifier de manière unique un enregistrement dans une table.     
+Clé primaire : dans une base de donnée  relationnelle, c'est la donnée (colonne ou ensemble de colonnes) qui permet d'identifier de manière unique un enregistrement dans une table.     
 Clé étrangère : elle permet de référencer une colonne ou un ensemble de colonnes d'une table en fonction d'une colonne ou d'un ensemble de colonnes d'une autre table.    
 Par exemple prenons le cas d'une fourmilière : chaque fourmis a une clé primaire qui l'identifie en tant qu'individu, en revanche une clé étrangère est attribuée à chaque fourmis pour déterminer si elle fait partie de la catégorie "combattante" ou "cueilleuse".     
 
@@ -39,12 +39,15 @@ Les propriété ACID sont les suivante :
 - Cohérence : capacité d'un système de refléter sur une donnée les modifications effectuées sur les copies de cette données.    
 - Isolation : garantit que des transactions simultanées sur les mêmes données ne se perturbent pas, comme si elles s'étaient exécutées l'une après l'autre, sans fixer d'ordre de priorité entre elles.
 - Durabilité : garantie qu'une transaction informatique qui a été confirmée survit de façon permanente. Par exemple réservation d'une chambre d'hôtel.     
+<br>
+<br>
 - Transaction informatique : suite d'opération qui font passer la base de donnée d'un état A à un état B, suivant les propriété ACID.     
-
+<br>
+<br>
 H) <u>Méthode Merise et UML</u>     
 Méthode Merise : méthode d'analyse, de conception et de gestion de projet informatique. Cela permet de normaliser et structurer la conception des systèmes d'information.     
 
-<img src="image/merise.png" alt="diagramme_DGBD" width=500>       
+<img src="image/merise.png" alt="diagramme_DGBD" width=500><br>       
 <i>Méthode Merise</i>     
 <br>
 <br>
@@ -52,7 +55,7 @@ UML : Langage de Modelisation Unifié. C'est un langage de modélisation graphiq
 Il permet de visualiser un plan directeur d'architecture d'éléments, par exemple des activités, des processus métiers et des schémas de base de données.    
 <br>
 <br>
-<img src="image/UML.jpg" alt="diagramme_UML" width=500>       
+<img src="image/UML.jpg" alt="diagramme_UML" width=500><br>           
 <i>Exemple de diagramme UML</i> 
 <br>
 <br>     
