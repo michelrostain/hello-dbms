@@ -9,7 +9,7 @@ Cela désigne l'adéquation d'un ensemble de données à l'usage prévu par ses 
 
 C) <u>Définition de Data Lake, Data Warehouse et Lake House</u>    
 Datalake : méthode de stockage de données massives dans leur format d'origine ou très peu transformées. Stockage rapide et volumineux de données hétérogènes.   
-Datawarehouse : base de donnée qui organise et structure les données provenant de bases de données opérationnelles.
+Datawarehouse : base de donnée qui organise et structure les données provenant de bases de données opérationnelles.    
 lake house : espace de réception et de traitement des données issues d'un datalake.     
 
 D) <u>Système de gestion d'une base de données</u>     

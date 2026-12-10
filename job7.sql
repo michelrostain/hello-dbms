@@ -202,5 +202,50 @@ WHERE teamid = 'GER';
 -- Afficher team1 team2 et player  pour chaque but marqué par un joueur qui s'appelle Mario : 
 SELECT m.team1, m.team2, g.player
 FROM goal g 
-JOIN game m on (id=matchid)
-WHERE player = '%Mario%';
+JOIN game m ON (id=matchid)
+WHERE player LIKE '%Mario%';
+
+
+-- Requête de jointure entre la table goal et eateam sur les clé ID et TEAMID :
+SELECT * 
+FROM goal 
+JOIN eteam ON (teamid=id)
+
+-- afficher player, teamid, coach, gtime pour tous les buts marqués dans les 10 premières minutes des
+matchs :
+SELECT player, teamid, coach, gtime
+FROM goal 
+JOIN eteam ON (teamid=id)
+WHERE gtime<11;
+
+-- afficher les dates des matches ainsi que le nom de l'équipe dont "Fernando Santos" était le coach de l’équipe team1 :
+SELECT mdate, teamname, coach
+FROM eteam 
+JOIN game ON (id=team1)
+WHERE coach = 'Fernando Santos';
+
+-- Afficher la liste des joueurs pour chaque but marqué lors d'un match dont le stade était le “National Stadium, Warsaw :
+SELECT g.player
+FROM goal g
+JOIN game m ON (id=matchid)
+WHERE stadium = 'National Stadium, Warsaw';
+
+-- Afficher le nombre total de buts marqués pour chaque équipe de la table goal :
+SELECT g.teamid, COUNT(*) AS nb_buts
+FROM  goal g 
+GROUP BY g.teamid
+ORDER BY nb_buts ASC;
+
+-- Afficher les stades et le nombre de buts marqués dans chacun des stades de la jointure de game-goal :
+SELECT m.stadium, COUNT(g.gtime) AS nb_buts
+FROM goal g 
+JOIN game m ON (matchid=id)
+GROUP BY g.teamid
+ORDER BY nb_buts ASC;
+
+-- Afficher l'id du match, la date du match et le nombre de buts marqués par "FRA" :
+SELECT g.matchid, m.mdate, COUNT(*) as nb_buts 
+FROM goal g
+JOIN game m ON (matchid=id) 
+WHERE g.teamid = 'FRA'
+GROUP BY g.matchid, m.mdate;
