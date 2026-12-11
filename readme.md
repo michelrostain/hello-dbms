@@ -17,7 +17,7 @@ C'est un système qui permet de stocker, manipuler et gérer des données issues
 Ce sont des systèmes indépendants de l'usage qui est fait des bases de données.     
 On accède au données grâce à un langage de communication, par exemple SQL : 
 
-<img src="image/SGBD.png" alt="diagramme_DGBD" width=500>     
+<img src="image/SGBD.png" alt="diagramme_DGBD" width=800>     
 
 Ici l'utilisateur communique en SQL au SGBD, qui lui même interagit avec la base de donnée, pour afficher dans une app les données de manière hiérarchisée, en fonction de ce que le SGBD lui a transmis.     
 
@@ -36,18 +36,20 @@ Par exemple prenons le cas d'une fourmilière : chaque fourmis a une clé primai
 G) <u>Propriété ACID</u>     
 Les propriété ACID sont les suivante :      
 - Atomicité : une opération ou une suite d'opération qui sont exécutées d'une seule traite, qui ne peut être divisé.      
-- Cohérence : capacité d'un système de refléter sur une donnée les modifications effectuées sur les copies de cette données.    
+- Cohérence : satisfaire toutes les règles  et les contraintes prédéfinie par la base de donnée.    
 - Isolation : garantit que des transactions simultanées sur les mêmes données ne se perturbent pas, comme si elles s'étaient exécutées l'une après l'autre, sans fixer d'ordre de priorité entre elles.
 - Durabilité : garantie qu'une transaction informatique qui a été confirmée survit de façon permanente. Par exemple réservation d'une chambre d'hôtel.     
 <br>
-<br>
+
 - Transaction informatique : suite d'opération qui font passer la base de donnée d'un état A à un état B, suivant les propriété ACID.     
 <br>
 <br>
 H) <u>Méthode Merise et UML</u>     
-Méthode Merise : méthode d'analyse, de conception et de gestion de projet informatique. Cela permet de normaliser et structurer la conception des systèmes d'information.     
+Méthode Merise : méthode d'analyse, de conception et de gestion de projet informatique. Cela permet de normaliser et structurer la conception des systèmes d'information.    
+<br> 
+<br>
 
-<img src="image/merise.png" alt="diagramme_DGBD" width=500><br>       
+<img src="image/merise.png" alt="diagramme_DGBD" width=800><br>       
 <i>Méthode Merise</i>     
 <br>
 <br>
@@ -55,7 +57,7 @@ UML : Langage de Modelisation Unifié. C'est un langage de modélisation graphiq
 Il permet de visualiser un plan directeur d'architecture d'éléments, par exemple des activités, des processus métiers et des schémas de base de données.    
 <br>
 <br>
-<img src="image/UML.jpg" alt="diagramme_UML" width=500><br>           
+<img src="image/UML.jpg" alt="diagramme_UML" width=800><br>           
 <i>Exemple de diagramme UML</i> 
 <br>
 <br>     
@@ -63,7 +65,8 @@ Il permet de visualiser un plan directeur d'architecture d'éléments, par exemp
 I) <u>Langage SQL</u>     
 <i>SQL :</i> Structured Query Language. C'est un langage informatique qui permet de communiquer à un SGBD relationnel une ou des actions à produire avec les données. Ce langage sert  aussi à créer la structure, (tables, colonnes, clés), à gérer les droits d'accès et à piloter les transactions. C'est un langage déclaratif : on écrit le résultat qu'on veut (on n'a pas besoin d'écrire chaque étape de la réalisation de la requête, c'est le SGBD qui décide grâce à son optimiseur la manière de s'y prendre. Par exemple avec la présence ou non d'un index et de la pertinence de l'utilisation de celui ci).     
 <br>
-<img src="image/sql.jpg" alt="diagramme_UML" width=500>       
+<img src="image/sql.jpg" alt="diagramme_UML" width=800>       
 <i>Le langage SQL</i>      
 <br>
 <br>     
+
